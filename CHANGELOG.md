@@ -3,10 +3,13 @@
 All notable changes to this project are listed here. Versions follow
 [PEP 440](https://peps.python.org/pep-0440/): `a` marks an alpha release.
 
-## Unreleased
+## 0.1.0a2 — second alpha (2026-11-30)
 
-Reports explain more; what is restored has not changed. Exit codes and the
-JSON format are unchanged (new information is added to `warnings`).
+Reports explain more; what is restored has not changed. For the same input
+files, 0.1.0a1 and 0.1.0a2 write byte-for-byte identical repaired files and
+return the same exit codes. The JSON format is unchanged (`schema_version` is
+still 1); new information is added to `warnings`. Real Microsoft Excel is
+still untested.
 
 - *NOTES* says how many restorations put back a change a person could also
   have made on purpose (leading zeros, plus sign or decimal zeros removed,
@@ -31,9 +34,14 @@ JSON format are unchanged (new information is added to `warnings`).
   [docs/REAL_WORLD_VALIDATION.md](docs/REAL_WORLD_VALIDATION.md)): 0 incorrect
   restorations; 15 deliberate leading-zero removals were undone (the known
   limitation, counted separately). New documented limitation: order-line
-  files are mostly left for review in the default mode. Manual steps for a
-  real Excel test. The scorer also judges every warning against the known
-  truth.
+  files are mostly left for review in the default mode. The scorer also
+  judges every warning against the known truth.
+- Steps for a real Excel test
+  ([validation/EXCEL_MANUAL_TEST.md](validation/EXCEL_MANUAL_TEST.md)): a
+  helper with Excel only opens, saves and returns two files, with no Python
+  needed; the maintainer scores them.
+- The example reports in `examples/` were regenerated; only the version line
+  and the new note changed. `examples/repaired.csv` is unchanged.
 
 ## 0.1.0a1 — first public alpha (2026-11-23)
 

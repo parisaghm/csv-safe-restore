@@ -1,4 +1,4 @@
-csv-safe-restore 0.1.0a1 - check
+csv-safe-restore 0.1.0a2 - check
   Reference file     : examples/original.csv (7 records)
   Edited file        : examples/edited.csv (7 records)
   Key                : product_id
@@ -55,6 +55,7 @@ DELETED RECORDS - in the reference file only, not added back (1)
   reference line 8  product_id='P007'
 
 NOTES
+  - 9 of the 16 restoration(s) put back a value that a person could also have changed on purpose (leading zeros removed; for example line 2, barcode: '12345678905' -> '0012345678905'). A spreadsheet makes exactly the same change, so the tool cannot tell which it was. If anyone may have edited these values on purpose, check those restorations before using the file.
   - The identifier columns were detected automatically (sku, barcode, postal_code, internal_id). Check that every restored column really holds identifiers, or name them with --identifier-columns.
 
 RESULT: 16 value(s) can be restored safely with the repair command; 4 finding(s) need review.
