@@ -1,8 +1,8 @@
 # Real-world validation (Phase 2)
 
 Date: 2026-11-24. Version tested: 0.1.0a1 (application code unchanged).
-A follow-up on 2026-11-25 re-ran everything with clearer warnings (development
-version after 0.1.0a1); see [Follow-up: clearer warnings](#follow-up-clearer-warnings).
+A follow-up on 2026-11-25 re-ran everything with the clearer warnings that are
+released in 0.1.0a2; see [Follow-up: clearer warnings](#follow-up-clearer-warnings).
 
 This page answers one question: **what happens when realistic business files
 go through a real spreadsheet program, and the tool is then asked to repair
@@ -12,7 +12,7 @@ them?** It separates three kinds of evidence:
 | --- | --- | --- |
 | **Real** | LibreOffice 26.2.6.3 on Linux, run headless | done, results below |
 | **Simulated** | a model of Excel's documented rules (`benchmarks/`, `excel_model`) | done earlier; *not* evidence about real Excel |
-| **Real Excel** | Microsoft Excel on Windows or macOS | **not done**: Excel was not available. Steps: [validation/EXCEL_MANUAL_TEST.md](../validation/EXCEL_MANUAL_TEST.md) |
+| **Real Excel** | Microsoft Excel on Windows or macOS | **not done** (still open in 0.1.0a2): Excel was not available. Steps, no Python needed for the person with Excel: [validation/EXCEL_MANUAL_TEST.md](../validation/EXCEL_MANUAL_TEST.md) |
 
 Everything needed to repeat the test is in [`validation/`](../validation/).
 
@@ -43,7 +43,7 @@ Everything needed to repeat the test is in [`validation/`](../validation/).
 - **Automatic column detection misses damaged columns.** Customs codes
   (`8471.30` → `8471.3`), `true/false` flags and phone numbers (`+44…` →
   `44…`) were not checked unless named with `--identifier-columns`, and the
-  report gave no hint for them. *(The development version now names them;
+  report gave no hint for them. *(Since 0.1.0a2 the report names them;
   see the follow-up.)*
 
 ## What was tested
@@ -195,7 +195,8 @@ In order of importance:
 
 1. **Run the real Excel test** ([steps](../validation/EXCEL_MANUAL_TEST.md))
    on Windows, and on macOS if possible. It is the largest gap between what the
-   project claims and what has been measured. It needs a person with Excel.
+   project claims and what has been measured. It needs a person with Excel,
+   who only opens, saves and returns two files.
 2. **Make the default mode useful for transaction files** (order lines,
    invoices) without weakening it. One option to study: accept a
    *combination* of columns (for example customer + date + quantity) as
@@ -203,13 +204,13 @@ In order of importance:
    pass a new adversarial review, and the 0-incorrect results here must stay 0.
    Until then, the README should say plainly that the default mode often
    refuses on such files.
-3. *(Done in the development version.)* **Warn about skipped columns that
+3. *(Done in 0.1.0a2.)* **Warn about skipped columns that
    look damaged.** When a column outside the
    identifier list has many changes of a known spreadsheet kind (`8471.30` →
    `8471.3`, `true` → `TRUE`, `+44…` → `44…`), name it in the report and
    suggest `--identifier-columns`. This only adds a message; it repairs
    nothing by itself.
-4. *(Done in the development version.)* **Reduce the false "reference looks
+4. *(Done in 0.1.0a2.)* **Reduce the false "reference looks
    damaged" warning** for long numbers
    that end in `0`, or word it as "may be damaged".
 5. **Decide whether to support a different separator in the edited file**
@@ -221,7 +222,7 @@ is written.
 
 ## Follow-up: clearer warnings
 
-Date: 2026-11-25. Development version after 0.1.0a1 (recommended priorities 3
+Date: 2026-11-25. Released in 0.1.0a2 (recommended priorities 3
 and 4, plus a clearer note about deliberate edits). **What is restored did not
 change**: on every real LibreOffice file, the benchmark and the examples, the
 old and the new version wrote byte-identical repaired files and gave the same
@@ -234,7 +235,7 @@ clean reference file looks damaged. "Damaged column not mentioned" means the
 spreadsheet changed a column that was neither checked nor named anywhere in
 the report.
 
-| 18 real runs (2 files × 3 ways of opening × 3 modes) | 0.1.0a1 | development version |
+| 18 real runs (2 files × 3 ways of opening × 3 modes) | 0.1.0a1 | 0.1.0a2 |
 | --- | --- | --- |
 | Incorrect restorations | **0** | **0** |
 | Restored values | same | same |

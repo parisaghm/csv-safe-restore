@@ -3,7 +3,7 @@
 Restore identifiers that a spreadsheet damaged in a CSV file, using a clean
 reference copy of the same data — and never guess.
 
-> **Status: alpha (0.1.0a1).** The tool has been tested carefully, but it is
+> **Status: alpha (0.1.0a2).** The tool has been tested carefully, but it is
 > new, its automated tests run on Linux, Windows and macOS, and it has not
 > yet been tested against a real Excel. Always keep your original files and read the report before you use a
 > repaired file. Passing tests do not prove that it is safe for your data.
@@ -63,10 +63,10 @@ The alpha is not on PyPI. Install it from GitHub:
 
 ```console
 # The released alpha (recommended for testing):
-python -m pip install "git+https://github.com/parisaghm/csv-safe-restore@v0.1.0a1"
+python -m pip install "git+https://github.com/parisaghm/csv-safe-restore@v0.1.0a2"
 
 # Without Git installed: the wheel file attached to the GitHub release:
-python -m pip install "https://github.com/parisaghm/csv-safe-restore/releases/download/v0.1.0a1/csv_safe_restore-0.1.0a1-py3-none-any.whl"
+python -m pip install "https://github.com/parisaghm/csv-safe-restore/releases/download/v0.1.0a2/csv_safe_restore-0.1.0a2-py3-none-any.whl"
 
 # Or, from a downloaded copy of the source:
 cd csv-safe-restore
@@ -418,9 +418,12 @@ Each one was found by testing or review; none of them is hidden.
   restorations. 15 leading zeros that a person had removed on purpose were put
   back, as described under *Safety limitations* (see
   [docs/REAL_WORLD_VALIDATION.md](docs/REAL_WORLD_VALIDATION.md)).
-- **Not tested yet:** real Excel. Excel behaviour was implemented from
-  Microsoft's documented rules and a simulation. Windows and macOS were tested
-  only by the automated tests, not by people using real files.
+- **Not tested yet:** real Microsoft Excel. Excel behaviour was implemented
+  from Microsoft's documented rules and a simulation; no file saved by a real
+  Excel has been checked. Windows and macOS were tested only by the automated
+  tests, not by people using real files. If you have Excel, you can help:
+  [validation/EXCEL_MANUAL_TEST.md](validation/EXCEL_MANUAL_TEST.md) takes
+  about 10 minutes and needs no Python.
 - **Review:** the code went through three independent adversarial reviews and
   a re-check. Each round found new wrong-repair cases, all fixed and covered by
   tests. More may exist; please [report them](CONTRIBUTING.md#reporting-a-wrong-repair).
