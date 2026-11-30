@@ -4,60 +4,82 @@
 was run (Linux, no Microsoft Office). Every Excel number in this project so far
 comes from a *simulation* of Excel's documented rules
 (`benchmarks/make_dataset.py`, scenario `excel_model`). This page explains how
-someone with Excel can produce real results. It takes about 15 minutes.
+to produce real results.
 
-You do not need to understand the code. You only open two files in Excel, save
-them, and run one command.
+The test has two roles:
 
-## What you need
+- **The helper** has Excel. They open two files, save them and send them back.
+  No Python, no terminal, about 10 minutes.
+- **The maintainer** prepares the files, scores what comes back and records
+  the results.
 
-- Microsoft Excel on Windows or macOS (any recent version; Microsoft 365 is
-  ideal). Excel on the web is a separate case; see the end of this page.
-- Python 3.11 or newer with csv-safe-restore installed, and a copy of this
-  repository (the files below are in `validation/data/`).
+## For the helper (no Python needed)
 
-## Step 1: write down your setup
+You need the Excel program installed on Windows or Mac, not Excel in a web
+browser. You will receive two files, `products.csv` and `orders.csv`. They
+contain only made-up test data.
 
-Before you start, note:
+### Step 1: write down three things
 
 1. **Excel version.** Windows: *File → Account → About Excel*. Mac: *Excel →
    About Microsoft Excel*.
-2. **Operating system** and version.
-3. **Region / language setting** of the computer (for example "English
-   (United States)", "Finnish (Finland)", "German (Germany)"). It decides how
-   Excel reads dates and decimal numbers, so it changes the results.
+2. **Windows or Mac.**
+3. **The computer's region / language**, for example "English (United
+   States)" or "Finnish (Finland)". It decides how Excel reads dates and
+   decimal numbers, so it changes the results.
 
-## Step 2: open and save the product file
+### Step 2: open and save `products.csv`
 
-1. Copy `validation/data/products/intended.csv` to your Desktop. Do not open
-   the original inside the repository.
-2. **Double-click** the copy so that it opens in Excel. Do not use any import
-   wizard; double-clicking is what most people do, and it is the case to test.
-3. **Do not edit anything.** The person's deliberate changes are already in the
-   file; Excel's own changes are what we want to measure.
-4. *File → Save As*. Choose the format **CSV UTF-8 (Comma delimited) (\*.csv)**.
-   Name the file `excel-products.csv`.
-5. If Excel warns that some features might be lost, choose **Keep Current
-   Format** / **Yes**.
-6. Close Excel.
+1. **Double-click** `products.csv` so that it opens in Excel. Do not use
+   *Data → From Text/CSV* or any import window; double-clicking is what most
+   people do, and it is the case to test.
+2. **Do not change, sort or type anything.** If Excel shows a message or asks
+   a question (for example about converting numbers or keeping leading zeros),
+   take a screenshot, click the button Excel suggests, and write down what you
+   clicked.
+3. Save a copy: *File → Save As* (Windows: then *Browse*). File name
+   `excel-products`, file format **CSV UTF-8 (Comma delimited)**.
+4. If Excel warns that some features may be lost, click **Keep Current
+   Format** (or **Yes**).
+5. Close Excel. If it asks to save again, click **Don't Save**.
 
-## Step 3: open and save the order file
+### Step 3: open and save `orders.csv`
 
-Repeat step 2 with `validation/data/orders/intended.csv` and save it as
-`excel-orders.csv`.
+Do the same with `orders.csv` and save it as `excel-orders`.
 
-## Step 4: score the result
+### Step 4: send back
 
-Open a terminal in the repository folder and run (adjust the paths):
+- `excel-products.csv` and `excel-orders.csv`;
+- your notes from step 1, and any screenshots.
+
+Please do not open the saved files again before sending them; opening them in
+Excel a second time can change them again.
+
+## For the maintainer
+
+### Prepare the files
+
+Send the helper copies of `validation/data/products/intended.csv` and
+`validation/data/orders/intended.csv`, renamed to `products.csv` and
+`orders.csv`, together with the helper section above. Never send or edit the
+originals in the repository.
+
+A local, ready-made pack can be kept in `manual-test/excel-test-pack/`. That
+folder is ignored by Git and is not part of the published package.
+
+### Score the returned files
+
+From the repository folder (adjust the paths):
 
 ```console
-python validation/score.py --table products --name excel-products --edited ~/Desktop/excel-products.csv
-python validation/score.py --table orders --name excel-orders --edited ~/Desktop/excel-orders.csv
+python validation/score.py --table products --name excel-products --edited path/to/excel-products.csv
+python validation/score.py --table orders --name excel-orders --edited path/to/excel-orders.csv
 ```
 
-If your Excel saved the file with semicolons (common on computers set to a
-European region), add `--delimiter ";"` to each command. The script converts
-the separator before scoring; no value is changed.
+If Excel saved the file with semicolons (common on computers set to a European
+region), add `--delimiter ";"` to each command. The script converts the
+separator before scoring; no value is changed. For the full breakdown, add
+`--markdown excel-results.md`.
 
 Each command prints one line per mode (default, `--trust-key`, and automatic
 column detection). The columns mean:
@@ -74,19 +96,20 @@ column detection). The columns mean:
 | False warnings | a warning that says something untrue | 0 |
 | Not mentioned | columns Excel changed that the report neither checked nor named | none |
 
-For the full breakdown, add `--markdown excel-results.md` and open that file.
+**If "Incorrect" is not 0, that is the most important result.** Stop, keep the
+returned files, and reduce the problem to the smallest example before changing
+any code.
 
-## Step 5: share the results
+### Record the results
 
-Open an issue in the repository with:
+Add the results to `docs/REAL_WORLD_VALIDATION.md` with the helper's notes
+(Excel version, system, region, any messages), clearly labelled as a **real
+Excel** result. Commit the returned files under
+`validation/data/<table>/excel-<system>-<region>/` only if the helper agrees;
+they contain only made-up data.
 
-- your notes from step 1;
-- the printed lines from step 4 (or the `excel-results.md` file);
-- the two saved CSV files, if you are willing to share them. They contain only
-  made-up data.
-
-**If "Incorrect" is not 0, that is the most important result.** Please attach
-the files, because they reproduce the problem exactly.
+If you have Excel yourself, you can do both roles: follow the helper steps,
+then score the files.
 
 ## What to expect
 
@@ -114,8 +137,10 @@ spreadsheet program, which makes this test especially useful.
   give different damage. Test it separately if you can: load the file, choose
   *Load*, then save as above, naming the files `excel-pq-products.csv` and
   `excel-pq-orders.csv`.
-- **Excel on the web** (Office.com): upload, open, then *File → Save a Copy*
-  or *Download as CSV*.
+- **Excel on the web** (Office.com) is a different program. Sources disagree
+  on whether it can open a CSV file directly; newer versions can export one
+  with *File → Export → Download this sheet as CSV*. Its results do not
+  replace a desktop Excel test.
 - Recent Microsoft 365 versions have an option *File → Options → Data →
   Automatic Data Conversion* that can stop the removal of leading zeros and
   other conversions. Note whether it was on or off.
