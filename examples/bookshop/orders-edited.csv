@@ -1,0 +1,4 @@
+order_id,customer,postcode,isbn,price
+ORD-1001,Mira Lind,150,9.78031E+12,12.00
+ORD-1002,Tom Berg,2100,306406152,9.00
+ORD-1003,Sara Kivi,150,12345678905,22.00

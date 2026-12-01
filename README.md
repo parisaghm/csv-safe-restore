@@ -1,13 +1,12 @@
 # csv-safe-restore
 
-Restore identifiers that a spreadsheet damaged in a CSV file, using a clean
-reference copy of the same data — and never guess.
+Restore identifiers that a spreadsheet damaged in a CSV file (leading zeros
+removed, barcodes turned into `5.90123E+12`, codes turned into dates), using a
+clean reference copy of the same data — and never guess.
 
-> **Status: alpha (0.1.0a2).** The tool has been tested carefully, but it is
-> new, its automated tests run on Linux, Windows and macOS, and it has not
-> yet been tested against a real Excel. Always keep your original files and read the report before you use a
-> repaired file. Passing tests do not prove that it is safe for your data.
-> Please read [Safety limitations](#safety-limitations) before you rely on it.
+> **Status: alpha (0.1.0a2).** It is not a guarantee of safe restoration, and
+> it has not yet been tested with real Microsoft Excel. Please read
+> [Before you use `repair`](#before-you-use-repair) before you rely on it.
 
 ## What the tool does
 
@@ -39,6 +38,89 @@ copy the old identifiers back, because some identifiers were changed on purpose.
 
 It has no runtime dependencies and needs Python 3.11 or newer.
 
+## Try it in 2 minutes
+
+This uses the small [bookshop example](#a-small-example): a clean
+`orders.csv`, and an `orders-edited.csv` that went through a spreadsheet and
+in which a colleague also changed one price. Type the commands in a terminal
+(on Windows: PowerShell or Command Prompt).
+
+**1. Install** into a separate folder (a virtual environment), so nothing else
+on your computer changes. On macOS and Linux, type `python3` instead of
+`python` if `python` is not found.
+
+```console
+python -m venv csr-try
+```
+
+Activate it. macOS and Linux: `source csr-try/bin/activate`.
+Windows: `csr-try\Scripts\activate`. Then:
+
+```console
+python -m pip install "https://github.com/parisaghm/csv-safe-restore/releases/download/v0.1.0a2/csv_safe_restore-0.1.0a2-py3-none-any.whl"
+csv-safe-restore --version
+```
+
+**2. Download the two example files** (on Windows, type `curl.exe` instead of
+`curl`):
+
+```console
+curl -L -O https://raw.githubusercontent.com/parisaghm/csv-safe-restore/main/examples/bookshop/orders.csv
+curl -L -O https://raw.githubusercontent.com/parisaghm/csv-safe-restore/main/examples/bookshop/orders-edited.csv
+```
+
+**3. Check.** This only reads the files:
+
+```console
+csv-safe-restore check orders.csv orders-edited.csv --key order_id --identifier-columns postcode,isbn
+```
+
+The report lists 6 values under *CONFIRMED DAMAGE*, for example
+`postcode: '150' -> '00150'`. It ends with exit code 1, which here means
+"found something to look at", not an error.
+
+### Before you use `repair`
+
+- **This is an alpha, not a guarantee of safe restoration.** It has been
+  tested carefully, but passing tests do not prove that it is safe for your
+  data.
+- **Run `check` first and read the report.** Every value that `repair` would
+  change is listed there, with the reason.
+- **Keep your original files.** `repair` never changes its input files and
+  writes only a new file, but keep copies until you have checked the result.
+- **A deliberate edit that looks like spreadsheet damage is undone.** If
+  someone changed `00123` to `123` on purpose, the tool cannot tell that from
+  damage and puts the zeros back. The report's *NOTES* says how many
+  restorations are of this kind; check them. In a real test, 15 of 15 such
+  deliberate changes were undone.
+- **Real Microsoft Excel has not been tested yet.** Excel's behaviour was
+  built from Microsoft's documentation and a simulation; only LibreOffice was
+  tested for real.
+
+All known limitations are listed under
+[Safety limitations](#safety-limitations).
+
+**4. Repair** into a new file:
+
+```console
+csv-safe-restore repair orders.csv orders-edited.csv --key order_id --identifier-columns postcode,isbn --output orders-repaired.csv
+```
+
+`orders-repaired.csv` should be exactly this
+([examples/bookshop/orders-expected.csv](examples/bookshop/orders-expected.csv)):
+
+```csv
+order_id,customer,postcode,isbn,price
+ORD-1001,Mira Lind,00150,9780306406157,12.00
+ORD-1002,Tom Berg,02100,0306406152,9.00
+ORD-1003,Sara Kivi,0150,0012345678905,22.00
+```
+
+The postcodes and ISBNs are back, and the new price `9.00` is kept. For your
+own files, `--key` names the column that identifies each record and
+`--identifier-columns` the columns to repair. To remove everything again,
+delete the `csr-try` folder.
+
 ## Who should use it
 
 It is for you if:
@@ -62,19 +144,18 @@ It is **not** for you if:
 The alpha is not on PyPI. Install it from GitHub:
 
 ```console
-# The released alpha (recommended for testing):
-python -m pip install "git+https://github.com/parisaghm/csv-safe-restore@v0.1.0a2"
-
-# Without Git installed: the wheel file attached to the GitHub release:
+# The wheel file attached to the GitHub release (recommended):
 python -m pip install "https://github.com/parisaghm/csv-safe-restore/releases/download/v0.1.0a2/csv_safe_restore-0.1.0a2-py3-none-any.whl"
+
+# With Git installed: the same release, built from its tag:
+python -m pip install "git+https://github.com/parisaghm/csv-safe-restore@v0.1.0a2"
 
 # Or, from a downloaded copy of the source:
 cd csv-safe-restore
 python -m pip install .
 ```
 
-The first command needs [Git](https://git-scm.com/) on your computer; the
-others do not.
+Only the second command needs [Git](https://git-scm.com/) on your computer.
 
 On Windows, use `py -m pip` if `python` is not on your PATH. To keep the tool
 separate from your other Python packages, install it in a virtual environment
@@ -90,7 +171,8 @@ csv-safe-restore --help
 ## Start with `check`
 
 There are two commands. **Always run `check` first.** It writes nothing and
-shows exactly what `repair` would do.
+shows exactly what `repair` would do. Read
+[Before you use `repair`](#before-you-use-repair) before the second command.
 
 ```console
 # 1. Look only. Nothing is written.
@@ -117,7 +199,8 @@ you want repaired.
 
 ## A small example
 
-A fictional bookshop keeps its orders in `orders.csv`:
+A fictional bookshop keeps its orders in `orders.csv` (the files are in
+[examples/bookshop/](examples/bookshop/)):
 
 ```csv
 order_id,customer,postcode,isbn,price

@@ -1,0 +1,38 @@
+name: General feedback
+description: Tell us whether it worked, what was confusing, or what you needed.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Short answers are fine, and every field except the first is optional. "It worked" is useful feedback too.
+
+        **Please never post real personal or business data.**
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did it work on your files?
+      options:
+        - Yes, it restored what I needed
+        - Partly, some values were left for review
+        - No, it did not help
+        - I only tried the example
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: What were you trying to fix?
+      description: For example "product barcodes lost their leading zeros after a colleague edited prices in Excel".
+  - type: textarea
+    id: confusing
+    attributes:
+      label: Was anything confusing or missing?
+      description: In the README, the install steps or the report.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `csv-safe-restore --version`.
+      placeholder: csv-safe-restore 0.1.0a2
