@@ -8,7 +8,9 @@ body:
       value: |
         Thank you. A wrong repair is the most serious kind of bug in this project and is handled first.
 
-        **Please never post real personal or business data.** Replace names, numbers and codes with made-up values that still show the problem.
+        **GitHub issues and their attachments are public.** Anyone on the internet can read and download them, and they can be copied before you edit or delete them.
+
+        Please share only **fictional or properly anonymized examples**, never real customer, personal or business data. Removing names alone is usually not enough: codes, postal codes, account numbers and dates can still identify people or businesses. The safest way is to make up new values that still show the problem.
   - type: input
     id: version
     attributes:
@@ -36,7 +38,7 @@ body:
     id: files
     attributes:
       label: Smallest files that show it
-      description: The reference file and the edited file, cut down to as few rows and columns as possible, with made-up data. You can paste them here or attach them.
+      description: The reference file and the edited file, cut down to as few rows and columns as possible, with made-up data only. You can paste them here or attach them; both are public. Never attach your real files.
       placeholder: |
         reference.csv:
         order_id,customer,postcode
