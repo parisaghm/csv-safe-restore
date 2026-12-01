@@ -1,0 +1,68 @@
+name: Wrong repair
+description: The tool restored a value it should not have, or restored the wrong value.
+title: "Wrong repair: "
+labels: ["wrong repair"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A wrong repair is the most serious kind of bug in this project and is handled first.
+
+        **Please never post real personal or business data.** Replace names, numbers and codes with made-up values that still show the problem.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `csv-safe-restore --version`.
+      placeholder: csv-safe-restore 0.1.0a2
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran, including all options.
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What was restored, and what should it have been?
+      description: "Copy the line from the report (for example `line 2  order_id='ORD-1001'  postcode: '150' -> '00150'`) and say what the correct value is."
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Smallest files that show it
+      description: The reference file and the edited file, cut down to as few rows and columns as possible, with made-up data. You can paste them here or attach them.
+      placeholder: |
+        reference.csv:
+        order_id,customer,postcode
+        ...
+
+        edited.csv:
+        order_id,customer,postcode
+        ...
+    validations:
+      required: true
+  - type: dropdown
+    id: spreadsheet
+    attributes:
+      label: Which program changed the edited file?
+      options:
+        - Microsoft Excel (Windows)
+        - Microsoft Excel (Mac)
+        - Excel for the web
+        - LibreOffice Calc
+        - Google Sheets
+        - Numbers
+        - Other or not sure
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Default (strict)
+        - --trust-key

@@ -1,0 +1,58 @@
+name: Refused file
+description: The tool stopped with an error, or left damage unrepaired that you expected it to fix.
+title: "Refused: "
+labels: ["refused file"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The tool refuses whenever it is not sure, so a refusal is often on purpose. Reports like this still help: they show where it refuses more than people need.
+
+        **Please never post real personal or business data.** Replace names, numbers and codes with made-up values.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `csv-safe-restore --version`.
+      placeholder: csv-safe-restore 0.1.0a2
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran, including all options.
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Error message or report lines
+      description: The error, or the lines from *NEEDS REVIEW* (with their reasons) that you expected to be repaired.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Small example files (optional)
+      description: A few rows of the reference and edited file with made-up data, if you can share them.
+  - type: dropdown
+    id: spreadsheet
+    attributes:
+      label: Which program changed the edited file?
+      options:
+        - Microsoft Excel (Windows)
+        - Microsoft Excel (Mac)
+        - Excel for the web
+        - LibreOffice Calc
+        - Google Sheets
+        - Numbers
+        - Other or not sure
