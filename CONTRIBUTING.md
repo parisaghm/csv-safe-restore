@@ -74,3 +74,13 @@ enough to run the comparison.
 If the tool ever restores a value it should not have, please open an issue
 with the smallest pair of files that shows it. This is treated as the highest
 priority kind of bug.
+
+**Use synthetic data only.** Issues and their attachments are public. The
+files you share must contain made-up values, never real personal,
+confidential or customer data. Removing names alone may not be enough to
+anonymize a dataset: postal codes, account numbers, product codes, dates and
+amounts can still identify a person or a business, especially together. The
+safest way is to build a new, small pair of files by hand that still shows the
+problem, for example by replacing every value with an invented one of the same
+shape (`00150` → `00420`). Run the tool on the new files to check that they
+still show the wrong repair before you share them.
